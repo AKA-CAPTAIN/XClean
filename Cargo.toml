@@ -1,6 +1,6 @@
 [package]
 name = "xclean"
-version = "0.1.0"
+version = "0.1.1"
 description = "A fast, lightweight X desktop client"
 authors = ["AKA-CAPTAIN"]
 edition = "2021"
@@ -10,3 +10,10 @@ tauri = { version = "2", features = [] }
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
